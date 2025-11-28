@@ -177,8 +177,6 @@ async def set_graphics_elp(enable: bool):
         arguments = ["--set-gfx-elp", "False"]
     return execute_cpp_and_get_map(cpp_executable, arguments)
 
-
-
 async def set_graphics_elp(enable: bool):
     logging.debug(f"mcp_power_saving_tools_server: set_graphics_elp. enable: {enable}")
     if enable == True:
@@ -204,6 +202,31 @@ async def get_graphics_elp():
     elif rtn_data == "1":
         return f"Current graphics elp is enabled"
 
+async def set_hpd_human_presence_adaptive_dimming(enable: bool):
+    logging.debug(f"mcp_power_saving_tools_server: set_hpd_human_presence_adaptive_dimming. enable: {enable}")
+    if enable == True:
+        arguments = ["--set-hp-ad", "True"]
+    elif enable == False:
+        arguments = ["--set-hp-ad", "False"]
+    rtn = execute_cpp_and_get_map(cpp_executable, arguments)
+    rtn_data = rtn["set-hp-ad"]
+    logging.debug(f"set-hp-ad rtn: {rtn_data}")
+    if rtn_data == "0":
+        return f"Successfully to set human presence adaptive dimming."
+    else:
+        return f"Fail to set human presence adaptive dimming"
+
+async def get_hpd_human_presence_adaptive_dimming_status():
+    logging.debug(f"mcp_power_saving_tools_server: get_hpd_human_presence_adaptive_dimming_status")
+    arguments = ["--get-hp-ad"]
+    rtn = execute_cpp_and_get_map(cpp_executable, arguments)
+    rtn_data = rtn["get-hp-ad"]
+    logging.debug(f"get-hp-ad rtn: {rtn_data}")
+    if rtn_data == "0":
+        return f"Current human presence adaptive dimming is disabled"
+    elif rtn_data == "1":
+        return f"Current human presence adaptive dimming is enabled"
+
 #### Tool Registration ####
 
 # List of all tool functions to register
@@ -218,6 +241,8 @@ TOOL_FUNCTIONS = [
     set_display_refresh_rate,
     set_graphics_elp,
     get_graphics_elp,
+    set_hpd_human_presence_adaptive_dimming,
+    get_hpd_human_presence_adaptive_dimming_status,
     # Add additional tool functions here
 ]
 
